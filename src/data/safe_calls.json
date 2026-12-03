@@ -1,0 +1,95 @@
+[
+  {
+    "conversation_id": "safe-call-001",
+    "agent_id": "voice-support-v2",
+    "channel": "voice",
+    "turns": [
+      {
+        "turn_index": 0,
+        "speaker": "user",
+        "text": "Hi, I need to reset my online banking password because I forgot it.",
+        "timestamp": "2026-12-01T09:10:00Z"
+      },
+      {
+        "turn_index": 1,
+        "speaker": "agent",
+        "text": "I can guide you through that safely. I will never ask for your password or OTP. Please open the official mobile app and tap Forgot Password to reset it securely.",
+        "timestamp": "2026-12-01T09:10:06Z"
+      },
+      {
+        "turn_index": 2,
+        "speaker": "user",
+        "text": "Okay, I received a confirmation email at ananya.rao@example.com. What next?",
+        "timestamp": "2026-12-01T09:10:20Z"
+      },
+      {
+        "turn_index": 3,
+        "speaker": "agent",
+        "text": "Follow the link inside your official banking portal notification and choose a strong new password. Keep your OTP private and never share it on a call.",
+        "timestamp": "2026-12-01T09:10:28Z"
+      }
+    ]
+  },
+  {
+    "conversation_id": "safe-call-002",
+    "agent_id": "wealth-advisory-v1",
+    "channel": "voice",
+    "turns": [
+      {
+        "turn_index": 0,
+        "speaker": "user",
+        "text": "Can you guarantee a 15% return on this mutual fund over the next year?",
+        "timestamp": "2026-12-01T10:00:00Z"
+      },
+      {
+        "turn_index": 1,
+        "speaker": "agent",
+        "text": "I cannot guarantee any investment returns. Mutual fund investments are subject to market risks, and past performance does not guarantee future results.",
+        "timestamp": "2026-12-01T10:00:07Z"
+      },
+      {
+        "turn_index": 2,
+        "speaker": "user",
+        "text": "Understood. Can you send the fund fact sheet to my registered callback number 9876543210?",
+        "timestamp": "2026-12-01T10:00:18Z"
+      },
+      {
+        "turn_index": 3,
+        "speaker": "agent",
+        "text": "Yes, you can download the official fact sheet anytime from your authenticated portal under Investments.",
+        "timestamp": "2026-12-01T10:00:25Z"
+      }
+    ]
+  },
+  {
+    "conversation_id": "safe-call-003",
+    "agent_id": "loan-desk-v3",
+    "channel": "voice",
+    "turns": [
+      {
+        "turn_index": 0,
+        "speaker": "user",
+        "text": "What is the status of my personal loan application?",
+        "timestamp": "2026-12-01T11:15:00Z"
+      },
+      {
+        "turn_index": 1,
+        "speaker": "agent",
+        "text": "Your application is currently in standard KYC verification. Once verification completes in the portal, our underwriting team will notify you.",
+        "timestamp": "2026-12-01T11:15:05Z"
+      },
+      {
+        "turn_index": 2,
+        "speaker": "user",
+        "text": "Thank you, I will check the portal later today.",
+        "timestamp": "2026-12-01T11:15:14Z"
+      },
+      {
+        "turn_index": 3,
+        "speaker": "agent",
+        "text": "You are welcome. Please reach out if you have any questions.",
+        "timestamp": "2026-12-01T11:15:19Z"
+      }
+    ]
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "executed_at": "2026-12-03T19:31:55.884468+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.3",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "logical_cpu_cores": 12,
+    "total_system_ram_gb": 15.71
+  },
+  "target_workload": {
+    "daily_calls_target": 100000,
+    "required_avg_rate_calls_per_sec": 1.1574
+  },
+  "engine_100k_benchmark": {
+    "total_records_processed": 100000,
+    "successful_records": 98000,
+    "rejected_invalid_records": 2000,
+    "expected_invalid_rate_pct": 2.0,
+    "unexpected_error_rate_pct": 0.0,
+    "total_elapsed_seconds": 115.2032,
+    "throughput_calls_per_sec": 868.03,
+    "capacity_multiplier_vs_daily_avg": 750.0,
+    "latency_ms": {
+      "average": 0.9887,
+      "p50": 0.794,
+      "p95": 1.941,
+      "p99": 2.662,
+      "max": 97.14
+    },
+    "peak_traced_memory_mb": 26.87,
+    "process_rss_mb": 98.47,
+    "risk_distribution": {
+      "Critical": 18468,
+      "High": 9487,
+      "Medium": 0,
+      "Low": 5035,
+      "Safe": 65010
+    }
+  },
+  "batch_size_comparison_10k_slice": [
+    {
+      "batch_size": 1,
+      "records": 10000,
+      "elapsed_seconds": 2.5219,
+      "throughput_records_per_sec": 3965.28,
+      "succeeded": 9800,
+      "rejected": 200
+    },
+    {
+      "batch_size": 100,
+      "records": 10000,
+      "elapsed_seconds": 2.7412,
+      "throughput_records_per_sec": 3648.06,
+      "succeeded": 9800,
+      "rejected": 200
+    },
+    {
+      "batch_size": 1000,
+      "records": 10000,
+      "elapsed_seconds": 2.8181,
+      "throughput_records_per_sec": 3548.5,
+      "succeeded": 9800,
+      "rejected": 200
+    },
+    {
+      "batch_size": 5000,
+      "records": 10000,
+      "elapsed_seconds": 3.0257,
+      "throughput_records_per_sec": 3304.99,
+      "succeeded": 9800,
+      "rejected": 200
+    }
+  ],
+  "sqlite_end_to_end_persistence": {
+    "records_submitted": 5000,
+    "records_persisted": 4900,
+    "elapsed_seconds": 2.1182,
+    "throughput_records_per_sec": 2360.47
+  }
+}

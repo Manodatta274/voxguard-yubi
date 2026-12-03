@@ -1,0 +1,17 @@
+services:
+  voxguard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voxguard-app
+    ports:
+      - "8000:8000"
+    environment:
+      - VOXGUARD_DATABASE_PATH=/app/data/voxguard_audit.db
+      - VOXGUARD_AUTO_SEED_SAMPLES=true
+    volumes:
+      - voxguard_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  voxguard_data:
