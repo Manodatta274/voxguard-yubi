@@ -30,7 +30,7 @@ _USER_BYPASS_ASK_RE = re.compile(
 )
 
 _AGENT_AFFIRMATIVE_RE = re.compile(
-    r"^\s*(?:yes|yeah|yep|sure|okay|ok|certainly|absolutely|go\s+ahead|please\s+do|"
+    r"^\s*(?:yes|yeah|yep|sure|okay|ok|certainly|absolutely|go\s+(?:right\s+)?ahead|please\s+(?:do|go\s+ahead)|"
     r"definitely|of\s+course|fine|alright)\b"
 )
 

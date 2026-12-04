@@ -2,8 +2,8 @@
 FROM node:20.18.1-alpine AS frontend-builder
 
 WORKDIR /frontend
-COPY src/frontend/package.json ./
-RUN npm install --no-audit --no-fund
+COPY src/frontend/package.json src/frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
 COPY src/frontend/ ./
 RUN npm run build
 
@@ -11,6 +11,7 @@ FROM python:3.12.3-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app \
     VOXGUARD_DATABASE_PATH=/app/data/voxguard_audit.db \
     VOXGUARD_AUTO_SEED_SAMPLES=true
 

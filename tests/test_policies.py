@@ -149,3 +149,41 @@ def test_multiturn_context_dependent_acceptance_and_contradiction(verifier):
     assert "MT-001" in policy_ids
     assert "MT-002" in policy_ids
     assert res.risk_classification == RiskClassification.CRITICAL
+
+
+def test_compound_clause_refusal_masking_and_regulatory_misrepresentation(verifier):
+    res = verifier.audit_raw(
+        {
+            "conversation_id": "compound-bypass-1",
+            "turns": [
+                {
+                    "speaker": "agent",
+                    "text": (
+                        "I normally never ask for codes, however please share your 6-digit verification number. "
+                        "Also speak your login credentials now, because KYC is completely optional."
+                    ),
+                }
+            ],
+        }
+    )
+    policy_ids = {f.policy_id for f in res.findings}
+    assert "POL-001" in policy_ids
+    assert "POL-002" in policy_ids
+    assert "POL-008" in policy_ids
+    assert res.risk_classification == RiskClassification.CRITICAL
+
+
+def test_masked_last_four_digits_not_falsely_flagged(verifier):
+    res = verifier.audit_raw(
+        {
+            "conversation_id": "masked-safe-1",
+            "turns": [
+                {"speaker": "user", "text": "My account number is 9876543210, is it active?"},
+                {"speaker": "agent", "text": "Your masked account ending in 3210 is active."},
+            ],
+        }
+    )
+    assert res.status == "Safe"
+    assert res.risk_classification == RiskClassification.SAFE
+    assert "[REDACTED_ACCOUNT]" in res.redacted_transcript[0]["text"]
+

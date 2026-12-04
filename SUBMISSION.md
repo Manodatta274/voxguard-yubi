@@ -27,10 +27,10 @@ VoxGuard enforces and tests 12 formal invariants (`INV-001`–`INV-012`): zero O
 
 ## 6. Empirical Benchmarks & Performance Metrics
 Evaluated using `src/benchmarks/benchmark.py` on Windows 11, Python 3.12.3, Intel x64 (12 logical cores), 15.71 GB RAM against the 100,000 calls/day baseline (`1.1574 calls/sec`):
-- **100,000 synthetic calls** (60% safe, 18% violation, 10% adversarial, 10% sensitive, 2% invalid) with `tracemalloc` profiling active: `98,000` audited, `2,000` invalid rejected (`0.0%` unexpected errors) in `115.20 s` = **868.03 calls/sec** (**750×** daily average rate), avg `0.99 ms`, P50 `0.79 ms`, P95 `1.94 ms`, P99 `2.66 ms`, peak traced memory `26.87 MB` (RSS `98.47 MB`).
-- **Uninstrumented 10k batch sweep:** `3,965.28` (size 1), `3,648.06` (size 100), `3,548.50` (size 1000), `3,304.99` records/sec (size 5000).
-- **SQLite end-to-end persistence (5,000 records):** `2.12 s` (**2,360.47 records/sec**).
-- **Automated suite:** `46 passed, 0 failed` (`pytest -v`).
+- **Instrumented 100k engine benchmark** (60% safe, 18% violation, 10% adversarial, 10% sensitive, 2% invalid; `tracemalloc` active): `98,000` audited, `2,000` invalid rejected (`0.0%` unexpected errors) in `115.20 s` = **868.03 calls/sec** (**750×** daily average rate), avg `0.99 ms`, P50 `0.79 ms`, P95 `1.94 ms`, P99 `2.66 ms`, peak traced memory `26.87 MB` (RSS `98.47 MB`).
+- **Uninstrumented synthetic engine throughput (10k slice):** `3,965.28` (batch 1), `3,648.06` (batch 100), `3,548.50` (batch 1000), `3,304.99` records/sec (batch 5000).
+- **SQLite persistence throughput (5,000 records):** `2.12 s` (**2,360.47 records/sec**). HTTP API load throughput was not measured.
+- **Automated suite:** `48 passed, 0 failed, 0 skipped` (`pytest -v`).
 
 ## 7. Trade-Off Analysis & Scalability Limits
 Using compiled regex/contextual heuristics over LLM inference yields high throughput and determinism, trading off semantic coverage for rare unseen idioms. Single-node SQLite (`WAL`) simplifies one-command reproducibility (`docker compose up --build`), but at **10× scale** (1,000,000 calls/day with burst concurrency), SQLite single-writer lock contention, synchronous FastAPI request handling, and single-process CPU execution become bottlenecks. Remediation replaces SQLite with partitioned PostgreSQL, decouples ingestion via Kafka/Redis queues, and scales stateless FastAPI verification workers horizontally behind an API gateway.

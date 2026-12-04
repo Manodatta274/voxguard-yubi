@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-12-03T19:31:55.884468+00:00",
+  "executed_at": "2026-12-04T13:06:50.302362+00:00",
   "environment": {
     "os": "Windows-11-10.0.26300-SP0",
     "python_version": "3.12.3",
@@ -17,18 +17,18 @@
     "rejected_invalid_records": 2000,
     "expected_invalid_rate_pct": 2.0,
     "unexpected_error_rate_pct": 0.0,
-    "total_elapsed_seconds": 115.2032,
-    "throughput_calls_per_sec": 868.03,
-    "capacity_multiplier_vs_daily_avg": 750.0,
+    "total_elapsed_seconds": 86.5597,
+    "throughput_calls_per_sec": 1155.27,
+    "capacity_multiplier_vs_daily_avg": 998.2,
     "latency_ms": {
-      "average": 0.9887,
-      "p50": 0.794,
-      "p95": 1.941,
-      "p99": 2.662,
-      "max": 97.14
+      "average": 0.7506,
+      "p50": 0.686,
+      "p95": 1.12,
+      "p99": 1.432,
+      "max": 45.848
     },
     "peak_traced_memory_mb": 26.87,
-    "process_rss_mb": 98.47,
+    "process_rss_mb": 98.51,
     "risk_distribution": {
       "Critical": 18468,
       "High": 9487,
@@ -41,32 +41,32 @@
     {
       "batch_size": 1,
       "records": 10000,
-      "elapsed_seconds": 2.5219,
-      "throughput_records_per_sec": 3965.28,
+      "elapsed_seconds": 2.7957,
+      "throughput_records_per_sec": 3576.9,
       "succeeded": 9800,
       "rejected": 200
     },
     {
       "batch_size": 100,
       "records": 10000,
-      "elapsed_seconds": 2.7412,
-      "throughput_records_per_sec": 3648.06,
+      "elapsed_seconds": 2.5376,
+      "throughput_records_per_sec": 3940.73,
       "succeeded": 9800,
       "rejected": 200
     },
     {
       "batch_size": 1000,
       "records": 10000,
-      "elapsed_seconds": 2.8181,
-      "throughput_records_per_sec": 3548.5,
+      "elapsed_seconds": 2.5757,
+      "throughput_records_per_sec": 3882.37,
       "succeeded": 9800,
       "rejected": 200
     },
     {
       "batch_size": 5000,
       "records": 10000,
-      "elapsed_seconds": 3.0257,
-      "throughput_records_per_sec": 3304.99,
+      "elapsed_seconds": 2.3756,
+      "throughput_records_per_sec": 4209.54,
       "succeeded": 9800,
       "rejected": 200
     }
@@ -74,7 +74,7 @@
   "sqlite_end_to_end_persistence": {
     "records_submitted": 5000,
     "records_persisted": 4900,
-    "elapsed_seconds": 2.1182,
-    "throughput_records_per_sec": 2360.47
+    "elapsed_seconds": 1.4198,
+    "throughput_records_per_sec": 3521.52
   }
 }

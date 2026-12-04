@@ -191,7 +191,7 @@ Run the full test suite:
 pytest -v
 ```
 
-**Observed Test Results:** `46 passed, 0 failed, 0 skipped` in `0.70s` (covering validation, policy rules & unseen paraphrases, PII redaction, multi-turn drift, adversarial containment, risk scoring, batch isolation, SQLite/FastAPI APIs, and all 12 safety invariants).
+**Observed Test Results:** `48 passed, 0 failed, 0 skipped` in `0.80s` (covering validation, policy rules & unseen paraphrases, compound-clause bypasses, PII redaction, multi-turn drift, adversarial containment, risk scoring, batch isolation, SQLite/FastAPI APIs, and all 12 safety invariants).
 
 ---
 
