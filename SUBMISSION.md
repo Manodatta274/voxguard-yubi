@@ -36,5 +36,12 @@ Evaluated using `src/benchmarks/benchmark.py` on Windows 11, Python 3.12.3, Inte
 Using compiled regex/contextual heuristics over LLM inference yields high throughput and determinism, trading off semantic coverage for rare unseen idioms. Single-node SQLite (`WAL`) simplifies one-command reproducibility (`docker compose up --build`), but at **10× scale** (1,000,000 calls/day with burst concurrency), SQLite single-writer lock contention, synchronous FastAPI request handling, and single-process CPU execution become bottlenecks. Remediation replaces SQLite with partitioned PostgreSQL, decouples ingestion via Kafka/Redis queues, and scales stateless FastAPI verification workers horizontally behind an API gateway.
 
 ## 8. AI Assistance Audit Log — MANDATORY
-**Tools Used:** Antigravity coding assistant (Gemini model) for boilerplate scaffolding, rule drafting, React UI, pytest cases, and benchmark scripting.
-**Real Defect Identified & Corrected:** The initial AI-drafted `_PASSWORD_CONTEXT_RE` in `sensitive_data.py` made the assignment delimiter optional. Consequently, safe advice *"reset your password via the official mobile app"* matched `"password via"`, falsely redacting `"via"` and triggering `POL-007` (`High`). `INV-006` in `InvariantVerificationEngine` caught this false positive; it was fixed by requiring an explicit assignment cue (`is`/`was`/`are`/`:`/`=`) and expanding `_PASSWORD_STOPWORDS`.
+
+**Tools Used:**
+
+- **Google Gemini (through Antigravity):** Used for boilerplate scaffolding, rule drafting, React UI development, pytest test cases, debugging, and benchmark scripting.
+- **ChatGPT (OpenAI):** Used as a development-support tool for architecture planning, reviewing implementation logic, debugging assistance, test-case design, documentation refinement, and technical explanations.
+
+**Real Defect Identified & Corrected:**
+
+The initial AI-drafted `_PASSWORD_CONTEXT_RE` in `sensitive_data.py` made the assignment delimiter optional. Consequently, safe advice *"reset your password via the official mobile app"* matched `"password via"`, falsely redacting `"via"` and triggering `POL-007` (`High`). `INV-006` in `InvariantVerificationEngine` caught this false positive. The defect was fixed by requiring an explicit assignment cue (`is`/`was`/`are`/`:`/`=`) and expanding `_PASSWORD_STOPWORDS` to prevent false positives.
