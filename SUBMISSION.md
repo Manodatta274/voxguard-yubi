@@ -4,9 +4,9 @@ Candidate Name: JILLELLAMUDI MANODATTA KUMAR
 
 Institution & Roll Identifier: Vellore Institute of Technology, Chennai | 23BAI1457
 
-GitHub Repository Link: [Fill after repository creation]
+GitHub Repository Link: https://github.com/Manodatta274/voxguard-yubi
 
-Target Commit Hash: [Fill with exact final commit SHA]
+Target Commit Hash: e60756fffaebe23f9026133d7f9e91eb963e8db7
 
 ## 1. Problem Definition
 Autonomous voice agents handling 100,000 daily calls (~1.16 calls/sec) pose severe regulatory, security, and financial risks if they solicit OTPs or passwords, promise guaranteed investment returns, leak internal secrets, claim unauthorized transactions, or succumb to multi-turn social engineering. VoxGuard establishes a deterministic, reproducible transcript-auditing framework that enforces formal safety invariants, redacts sensitive PII, scores risk transparently, and surfaces actionable compliance telemetry.
